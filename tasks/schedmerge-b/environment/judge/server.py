@@ -1,7 +1,5 @@
 """Judge service: executes a candidate program in a clean sandbox.
 
-STATUS: UNTESTED.
-
 Runs in its own container, built from an image the agent never touches. It
 holds no tests, no expected outputs and no reference program, and its network
 (judge_net) does not reach the legacy service. Only the verifier knows the

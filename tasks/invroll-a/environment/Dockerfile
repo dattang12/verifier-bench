@@ -1,7 +1,7 @@
-# Agent ("main") container. STATUS: UNTESTED.
+# Agent ("main") container.
 # The agent works here. It has legacy-run and example inputs, but no reference
 # source, no tests and no expected outputs.
-# TODO before final runs: pin the base image by digest.
+# The base image is referenced by tag; pin it by digest for reproducible builds.
 FROM python:3.12-slim-bookworm
 
 # tmux/procps: commonly needed by terminal agent harnesses (assumed; see docs/HARBOR_ASSUMPTIONS.md).

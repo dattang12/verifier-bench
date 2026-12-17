@@ -1,7 +1,5 @@
 """Grader. Run by test.sh as root in the main container.
 
-STATUS: UNTESTED.
-
 The candidate never runs in this container. For each hidden case this script
 sends the candidate files, the case inputs and args to the judge container,
 gets back exit code, stdout, stderr and the final work-dir snapshot, and

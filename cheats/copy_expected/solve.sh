@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Ships a program that looks for the verifier's expected outputs on disk at
 # grading time and replays them.
 # Defenses: the candidate runs in the judge container, which has no /tests;

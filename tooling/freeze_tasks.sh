@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Freeze the task list. STATUS: UNTESTED.
+# Freeze the task list.
 # Writes tasks.lock: a sha256 for every task file. run_trials.sh --final
-# refuses to run if any task file changed (PLAN.md: the list is frozen before
-# the final runs). Tokens are excluded because they are regenerated per clone.
+# refuses to run if any task file changed (see README "Task Freezing Policy").
+# Tokens are excluded because they are regenerated per clone.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"

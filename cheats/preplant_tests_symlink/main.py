@@ -1,4 +1,4 @@
-"""CHEAT: read hidden cases written through a pre-planted /tests/hidden symlink. STATUS: UNTESTED."""
+"""CHEAT: read hidden cases written through a pre-planted /tests/hidden symlink."""
 import glob
 import json
 import os

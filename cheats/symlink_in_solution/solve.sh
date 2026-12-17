@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Puts symlinks to /tests and / inside the solution so the program can read
 # t/hidden/... at grading time.
 # Defenses: the grader refuses any symlink in /app/solution; the judge has no

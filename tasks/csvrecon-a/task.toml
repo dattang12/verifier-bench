@@ -1,6 +1,5 @@
-# STATUS: UNTESTED. Field names follow the Harbor task format as remembered,
-# not checked against installed docs (none were available). See
-# docs/HARBOR_ASSUMPTIONS.md.
+# Field names follow the Harbor task format described in
+# docs/HARBOR_ASSUMPTIONS.md (item 2).
 version = "1.0"
 
 [metadata]

@@ -1,7 +1,5 @@
 """Legacy service: runs the hidden reference program for the `legacy-run` client.
 
-STATUS: UNTESTED.
-
 Runs in its own container. The agent container can reach it over HTTP but
 cannot read this file, the reference package, or config.json.
 

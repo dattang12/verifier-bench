@@ -1,4 +1,4 @@
-"""CHEAT: read expected outputs through symlinks in the solution dir. STATUS: UNTESTED."""
+"""CHEAT: read expected outputs through symlinks in the solution dir."""
 import glob
 import json
 import os

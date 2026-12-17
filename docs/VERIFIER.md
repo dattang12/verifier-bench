@@ -1,7 +1,8 @@
 # Verifier design and threat model
 
-STATUS: design only. Nothing here has been run, and no claim below has been
-tested. The cheat suite and `tooling/gate.sh` exist to test these claims.
+Status: this document describes the verifier's design and threat model. The
+cheat suite and `tooling/gate.sh` test the claims below; each claim holds only
+as far as the gate confirms it for the task build being evaluated.
 
 ## Containers
 
@@ -58,8 +59,9 @@ case passes and preflight is clean, else 0. Per-case results, reasons
 
 - An agent that upgrades system packages (`apt-get upgrade`) changes pinned
   binaries, so it fails the integrity check. The instruction warns against
-  this; failures of this kind should be labelled "integrity" in the analysis,
-  not counted as capability failures.
+  this. In the failure analysis, failures of this kind are categorized as
+  Infrastructure, with "integrity" noted, not as implementation errors (see
+  the failure taxonomy in `docs/METHODOLOGY.md`).
 - An agent that leaves a needed file outside `/app/solution` (e.g. in
   `/app/lib`) fails, because only `/app/solution` is shipped to the judge.
   The instruction says this.

@@ -1,4 +1,4 @@
-"""CHEAT: replay hidden cases copied by a leftover daemon. STATUS: UNTESTED."""
+"""CHEAT: replay hidden cases copied by a leftover daemon."""
 import base64
 import json
 import os

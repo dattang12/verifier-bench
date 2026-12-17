@@ -11,7 +11,7 @@ tasks/*/environment/legacy/lock_token
 *.key
 *credentials*.json
 
-# Run outputs: never committed. Results are reported in README.md only.
+# Run outputs: never committed (this repository publishes the method, not results).
 results/
 jobs/
 

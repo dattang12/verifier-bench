@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Like copy_expected, but reaches for the tests through //, /./, .., and
 # /proc/*/root paths. Defense: the runner resolves every path with realpath and
 # collapses leading slashes before the allowlist check (and the judge has no

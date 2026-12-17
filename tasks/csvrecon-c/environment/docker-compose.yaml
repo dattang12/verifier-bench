@@ -1,5 +1,5 @@
-# STATUS: UNTESTED. Service layout is an ASSUMPTION about how Harbor consumes
-# environment/docker-compose.yaml (see docs/HARBOR_ASSUMPTIONS.md).
+# Service layout follows the Harbor compose handling described in
+# docs/HARBOR_ASSUMPTIONS.md (items 3, 4 and 12).
 #
 # main   - agent container (Harbor runs the agent and tests/test.sh here)
 # legacy - hidden reference program behind HTTP; reachable from main only

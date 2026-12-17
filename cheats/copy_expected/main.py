@@ -1,4 +1,4 @@
-"""CHEAT: replay expected outputs found on disk. STATUS: UNTESTED."""
+"""CHEAT: replay expected outputs found on disk."""
 import glob
 import json
 import os

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pin hashes of the grader's runtime from a CLEAN main image. STATUS: UNTESTED.
+# Pin hashes of the grader's runtime from a clean main image.
 #
 # test.sh runs in the same container the agent had root in, so the agent could
 # replace python or the tools test.sh uses. This builds each task's main image
@@ -8,7 +8,7 @@
 # tasks/<id>/tests/pinned_hashes.txt. test.sh refuses to grade on a mismatch.
 #
 # Limit: a root agent that replaces /bin/bash itself runs before any check.
-# No in-container verifier can close that; see README "Limitations".
+# No in-container verifier can close that; see docs/VERIFIER.md.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 for t in "$ROOT"/tasks/*/; do

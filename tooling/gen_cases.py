@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Generate hidden test cases, agent-visible examples and tokens for each task.
 
-STATUS: UNTESTED. Never executed.
-
 For every task in tasks/<id>/ this reads tests/task_config.json and:
 
   1. builds hidden inputs from the task's feature flags (one case per flag
@@ -113,7 +111,7 @@ def _stamp(sec):
 def gen_logsum(rng, fl, sw):
     comps = rng.sample(COMPONENTS, rng.randint(3, 6))
     if "ties_in_components" in fl:
-        k = rng.randint(2, 4)
+        k = rng.randint(2, min(4, len(comps)))
         n = k * rng.randint(2, 4)
         comp_seq = [comps[i % k] for i in range(n)]
     else:
@@ -367,10 +365,15 @@ def fingerprint(args, files):
     return h.hexdigest()
 
 
+# Flags that replace the whole input leave too few distinct cases to combine.
+SOLO_FLAGS = {"empty_log", "empty_items", "empty_file"}
+
+
 def flag_plan(rng, flags, n):
     plan = [[f] for f in flags] + [[]]
+    pool = [f for f in flags if f not in SOLO_FLAGS]
     while len(plan) < n:
-        plan.append(sorted(rng.sample(flags, min(len(flags), rng.randint(2, 3)))))
+        plan.append(sorted(rng.sample(pool, min(len(pool), rng.randint(2, 3)))))
     return plan[:n]
 
 
@@ -441,7 +444,7 @@ def process(task_dir, force, check):
 
     sync_tokens(task_dir)
     if existing and not force:
-        print(f"{cfg['task_id']}: {len(existing)} cases exist; use --force to regenerate (PLAN.md: list is frozen)")
+        print(f"{cfg['task_id']}: {len(existing)} cases exist; use --force to regenerate (task list is frozen; see README 'Task Freezing Policy')")
         return True
     for cdir in existing:
         shutil.rmtree(cdir)

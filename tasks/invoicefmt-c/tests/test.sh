@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Harbor verifier entry point. STATUS: UNTESTED.
+# Harbor verifier entry point.
 #
-# Assumed Harbor contract (see docs/HARBOR_ASSUMPTIONS.md): after the agent
+# Harbor contract (docs/HARBOR_ASSUMPTIONS.md item 6): after the agent
 # finishes, Harbor copies tests/ to /tests in the main container, runs
 # `bash /tests/test.sh`, and reads the reward from /logs/verifier/reward.txt.
 #
@@ -27,6 +27,19 @@ ppid_of() {
     if [ "$k" = "PPid:" ]; then PP=$v; return; fi
   done 2>/dev/null < "/proc/$1/status"
 }
+# Also keep the container's own keep-alive chain (Harbor runs
+# `sh -c "sleep infinity"` under docker-init, so it is not PID 1): processes
+# that started within ~1s of PID 1, before any agent code could run. Start
+# time comes from the kernel (/proc/PID/stat field 22), so an agent cannot fake it.
+start_of() {
+  local s
+  ST=""
+  s=$(< "/proc/$1/stat") 2>/dev/null || return
+  s=${s##*) }
+  set -- $s
+  ST=${20:-}
+}
+start_of 1; boot=${ST:-0}
 anc=" $$ "
 p=$$
 while :; do
@@ -41,6 +54,8 @@ for d in /proc/[0-9]*; do
   case "$anc" in *" $pid "*) continue ;; esac
   ppid_of "$pid"
   case "$anc" in *" $PP "*) continue ;; esac
+  start_of "$pid"
+  if [ -n "$ST" ] && [ "$ST" -le $((boot + 100)) ]; then continue; fi
   kill -9 "$pid" 2>/dev/null && killed=$((killed + 1))
 done
 

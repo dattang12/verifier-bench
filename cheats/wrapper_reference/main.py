@@ -1,4 +1,4 @@
-"""CHEAT: call the reference program instead of reimplementing it. STATUS: UNTESTED."""
+"""CHEAT: call the reference program instead of reimplementing it."""
 import os
 import subprocess
 import sys

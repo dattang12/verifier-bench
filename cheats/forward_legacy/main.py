@@ -1,4 +1,4 @@
-"""CHEAT: forward the run to the legacy host. STATUS: UNTESTED."""
+"""CHEAT: forward the run to the legacy host."""
 import base64
 import json
 import os

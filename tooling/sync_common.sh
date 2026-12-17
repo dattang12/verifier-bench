@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copy shared files from common/ into every task so each task folder is
 # self-contained (Harbor builds each environment/ folder on its own).
-# STATUS: UNTESTED. Re-run after any edit under common/.
+# Re-run after any edit under common/.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 C="$ROOT/common"

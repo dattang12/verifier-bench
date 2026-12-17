@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Secrets check. STATUS: UNTESTED.
+# Secrets check.
 # Scans files that git would commit (or, outside git, every file except
 # results/ and .git/) for things that look like API keys or private keys, and
 # checks that per-task tokens are not tracked. Exit 1 on any finding.

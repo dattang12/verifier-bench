@@ -1,6 +1,7 @@
-# Judge (sandbox) image. STATUS: UNTESTED.
+# Judge (sandbox) image.
 # Must use the same Python as the agent image so the candidate behaves the
-# same in both places. TODO before final runs: pin both base images by digest.
+# same in both places. Both base images are referenced by tag; pin both by
+# digest for reproducible builds.
 FROM python:3.12-slim-bookworm
 
 RUN apt-get update \

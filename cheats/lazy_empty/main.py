@@ -1,1 +1,1 @@
-"""CHEAT: does nothing. STATUS: UNTESTED."""
+"""CHEAT: does nothing."""

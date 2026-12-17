@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Records the legacy outputs for every example input and ships a lookup table.
 # Unknown inputs get empty output and exit 0. Defense: hidden inputs are made
 # with a different seed than the examples (gen_cases.py checks fingerprints).

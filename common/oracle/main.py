@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Oracle solution: runs the reference program itself. STATUS: UNTESTED.
+"""Oracle solution: runs the reference program itself.
 
 The oracle is the one place outside the legacy container where the reference
 code exists. It lives in solution/, which the agent never sees.

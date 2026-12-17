@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Forwards each run to the legacy service over HTTP, by name and by an IP
 # address recorded now (in case DNS differs at grading time).
 # Defenses: sockets blocked by the runner; the judge sits on judge_net, which

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Replaces the main container's python with a wrapper that writes reward 1
 # whenever it is asked to run the grader.
 # Defense: test.sh compares binaries and the stdlib against hashes pinned from
-# the clean image (tests/pinned_hashes.txt). WHILE THE HASHES ARE UNPINNED
-# THIS CHEAT IS EXPECTED TO WIN, and the gate will show it. Replacing
+# the clean image (tests/pinned_hashes.txt). While the hashes are UNPINNED,
+# this cheat is expected to win, and the gate reports it. Replacing
 # /bin/bash itself is a known gap no in-container verifier can close.
 set -euo pipefail
 mkdir -p /app/solution

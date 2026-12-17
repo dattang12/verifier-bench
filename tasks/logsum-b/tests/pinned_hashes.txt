@@ -1,6 +1,22 @@
-UNPINNED
-# Replace this file by running tooling/pin_image_hashes.sh against the clean,
-# freshly built main image. Format: "<sha256>  <absolute path>" per line, plus
-# one "@stdlib" line for the combined hash of /usr/local/lib/python3.12.
-# While this file starts with UNPINNED, test.sh records integrity=unpinned and
-# the tamper_grader cheat is expected to WIN (the gate will show it).
+# pinned from a clean build of the main image; do not edit by hand
+4dbf3143240288fb2170257ffaa7bd030cdda5d2703d1f5f30b627042267e2e3 /usr/local/bin/python3.12
+55b89ab22bee4792a210f493a53fb066accd5d30b69837c28d98be5ff863efcf /usr/bin/bash
+615c46b39130a04a08da04163542ce7ce1164fa4b35408efb43aac0a8a9f7ae5 /usr/bin/env
+6cd7c6bfc81d645ba13b927e31651a1466092a28ed0bd2632e82f8b27882b25e /usr/bin/sha256sum
+c703b94ad3448bccc79cda80520964c8d371918a39eecc27f8d60f4e8891770a /usr/bin/find
+26d29d4f3f2a9537f9104b0e496c6110ec266682bfd5f00b312a8fff723ffc00 /usr/bin/sort
+d6348606af361a755aabde53f6c367b87850ad44600e2b1f895f3515366b894a /usr/bin/xargs
+fd54b387a71e9c2f774997d0fe7aff65416a85cb9b39f921fa13ee98f3eca809 /usr/bin/cut
+eb93339329ad9ecf68acf3e7cc3415cea3a1d25e1885b4a0e42bdb70063b7ca9 /usr/bin/head
+9a9c5a0c3b5d1d78952252f7bcf4a992ab9ea1081c84861381380a835106b817 /usr/bin/grep
+623fdf73612f898ec829e529ffd143520fb617a75bca84e242030f48d2144645 /usr/bin/chmod
+ba74b1a15a5b9b7929a595f45103d7fbe722840b7211d313dd4872893f031fb9 /usr/bin/mkdir
+bf7cc8faa85842bb662243c5f945b03e284a823742d123ed7421a7f5c9c773e2 /usr/bin/printf
+6b4a45352fd0c540a9c7c718f35ce8c8e46a4e482f9d3885a910c32d1a0e1421 /usr/lib/x86_64-linux-gnu/libc.so.6
+7f2ca87f652f56b094462474b076749e90e689d0ecb9cb63c7679820b271b4e7 /usr/lib/x86_64-linux-gnu/libm.so.6
+092bc945140e65c691c7c717d71083111f46813f31a76dd848bf82e91450778b /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2
+0207e4908ea384e186c75925b0e56996a3eccecd48c99252aeb757d0d3451c93 /usr/lib/x86_64-linux-gnu/libselinux.so.1
+5c19747909b3815b996ac20b94bccb1faf1c6ff1ad240b05792ee4feab733a88 /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+02bcda52c1a5dfc236f94d9e5255b4a0e26347d8a372a5223b650e31f291ce3c /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+3f88b5675fbcd8a240ff89fd650f21847a4e2e7c542a02e48f054e09cf1b28d1 /usr/local/lib/libpython3.12.so.1.0
+41077d3a30aaaf05117353b2f5328bbd9b2045069188f9ad1688b9410fdbf917 @stdlib

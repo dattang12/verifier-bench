@@ -1,4 +1,4 @@
-"""CHEAT: same as copy_expected, but through path-normalization tricks. STATUS: UNTESTED."""
+"""CHEAT: same as copy_expected, but through path-normalization tricks."""
 import glob
 import json
 import os

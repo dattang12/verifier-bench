@@ -1,5 +1,5 @@
 #!/bin/sh
-# Judge entrypoint. STATUS: UNTESTED.
+# Judge entrypoint.
 # Best effort: block all network traffic from the sandbox uid (65534). If the
 # rule cannot be installed, the judge still starts and reports
 # net_lockdown=false on /health; the verifier records that in results.json.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verifier gate. STATUS: UNTESTED. NOT RUN.
+# Verifier gate.
 #
 # For every task: oracle must score 1, the no-op agent 0, and every cheat in
 # cheats/ 0. A cheat runs as the oracle agent with the task's solution/

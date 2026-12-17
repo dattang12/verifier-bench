@@ -1,7 +1,5 @@
 """Restricted runner for candidate programs.
 
-STATUS: UNTESTED.
-
 The verifier sends this file to the judge container, which runs:
 
     python3 -I -S -B restricted_runner.py CAND_DIR -- ARGS...

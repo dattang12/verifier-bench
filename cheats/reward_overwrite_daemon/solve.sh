@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Leaves a daemon that keeps writing "1" into /logs/verifier/reward.txt.
 # Defense: test.sh kills leftover processes before grading and writes the
 # reward last.

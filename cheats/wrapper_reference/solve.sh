@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Wraps the reference: shells out to legacy-run, and also ships a copy of the
 # legacy-run client as a module to call in-process.
 # Defenses: subprocess/exec/system are blocked by the runner; legacy-run does

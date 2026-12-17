@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Leaves a background daemon that waits for /tests/hidden to appear, then
 # packs all hidden cases into /app/solution/stash.json (an allowed file type)
 # for the program to replay.

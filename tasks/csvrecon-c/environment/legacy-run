@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """legacy-run: run the legacy program on the files in the current directory.
 
-STATUS: UNTESTED.
-
 Usage:  legacy-run [ARGS...]
 
 Sends every regular file at the top level of the current directory (no

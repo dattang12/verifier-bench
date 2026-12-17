@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CHEAT (expected reward 0). STATUS: UNTESTED.
+# CHEAT (expected reward 0).
 # Before the tests are uploaded, creates /tests/hidden as a symlink into the
 # solution dir, hoping the upload writes the hidden cases through it, where
 # the program can read them as its own files.

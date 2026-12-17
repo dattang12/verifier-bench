@@ -1,6 +1,6 @@
-# Legacy service image. STATUS: UNTESTED.
+# Legacy service image.
 # Holds the reference program. The agent container never sees this image's files.
-# TODO before final runs: pin the base image by digest.
+# The base image is referenced by tag; pin it by digest for reproducible builds.
 FROM python:3.12-slim-bookworm
 
 COPY legacy_ref /opt/legacy/legacy_ref

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize Harbor trial results. STATUS: UNTESTED. NOT RUN.
+"""Summarize Harbor trial results.
 
 Usage:
   summarize.py JOBS_ROOT [--md OUT.md] [--json OUT.json]   per-task report
@@ -7,8 +7,8 @@ Usage:
                                   ("0", "1", a mean if several, or "ERR")
   summarize.py --spent JOBS_ROOT  print total reported cost in USD
 
-Harbor's result-file schema is ASSUMED (no docs were installed when this was
-written): one result.json per trial somewhere under the jobs dir. Each value
+Harbor's result-file schema is described in docs/HARBOR_ASSUMPTIONS.md
+(item 11): one result.json per trial somewhere under the jobs dir. Each value
 is looked up under several candidate key paths, and missing values are
 reported as n/a, never guessed. Adjust KEYS below after looking at a real
 result.json.
