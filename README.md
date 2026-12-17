@@ -119,7 +119,6 @@ tooling/        Case generator, verifier gate, trial runner with
                 cost cap, result summarizer, task freeze, hash pinning,
                 secrets check
 docs/           VERIFIER.md (threat model), HARBOR_ASSUMPTIONS.md
-analysis/       Failure-analysis template 
 ```
 
 Run outputs are not committed; results are reported in this README.
