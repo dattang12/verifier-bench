@@ -104,6 +104,24 @@ freeze:
 - a fixed task is a new task version, with its own full set of trials;
 - pilot results are never mixed with final results.
 
+## Running trials
+
+You choose the number of trials and the budget. Always do a dry run first:
+
+```bash
+tooling/run_trials.sh --agent AGENT --model MODEL --trials 8 \
+    --price-in USD_PER_MTOK --price-out USD_PER_MTOK --dry-run
+```
+
+- `--trials N`: trials per task, any whole number of 1 or more. A final run
+  (`--final`) needs at least 5. More trials give finer pass@1: 8 per task
+  resolves steps of 12.5 points.
+- `--tasks "a b c"`: run a subset of tasks (the default is all 12).
+- `--cap USD`: the spend cap. The default is $100. The runner refuses to
+  start if the estimate is over the cap, and does not start a trial that
+  could take spending past it. Raising the cap above $100 needs confirmation: type
+  `yes` at the prompt, or pass `--yes`.
+
 ## Results policy
 
 This repository contains no model outputs, trajectories or scores. Run

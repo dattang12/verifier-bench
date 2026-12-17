@@ -5,16 +5,20 @@
 #   tooling/run_trials.sh --agent AGENT --model MODEL --trials N \
 #       --price-in USD_PER_MTOK --price-out USD_PER_MTOK \
 #       [--est-in TOKENS] [--est-out TOKENS] [--tasks "a b c"] \
-#       [--cap USD] [--parallel N] [--final] [--dry-run]
+#       [--cap USD] [--yes] [--parallel N] [--final] [--dry-run]
 #
-#   --trials      1..10 per task for pilots; 5..10 required with --final
+#   --trials      trials per task, any whole number >= 1 (required; no
+#                 default). --final needs at least 5. More trials give finer
+#                 pass@1 resolution: 8 per task resolves 12.5 points.
 #   --price-*     the model's price per million input/output tokens. Required;
 #                 no prices are built in (check the provider's current page).
 #   --est-in/out  estimated tokens per trial. The defaults (400000 in, 20000
 #                 out) are rough estimates; replace them with values measured in a
 #                 pilot run (summarize.py reports tokens when Harbor does).
-#   --cap         spend cap in USD; default 100; can be lowered, never raised
-#                 above the hard cap of 100.
+#   --cap         spend cap in USD; default 100. Any positive amount is
+#                 accepted. A cap above the default must be confirmed: type
+#                 "yes" at the prompt, or pass --yes (for scripts and CI).
+#   --yes         confirm a cap above the default without a prompt.
 #   --final       require tasks.lock (tooling/freeze_tasks.sh) to match the
 #                 current task files: the task list is frozen (README "Task Freezing Policy").
 #   --parallel    run up to N trials at once (1..8, default 1). Each trial
@@ -46,10 +50,10 @@ done
 if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${GOOGLE_API_KEY:-}" ]; then
   echo "note: no GEMINI_API_KEY set (put it in .env). Fine for --dry-run." >&2
 fi
-HARD_CAP=100
+DEFAULT_CAP=100
 
 AGENT="" MODEL="" TRIALS="" PRICE_IN="" PRICE_OUT=""
-EST_IN=400000 EST_OUT=20000 CAP=$HARD_CAP DRY=0 FINAL=0 PARALLEL=1
+EST_IN=400000 EST_OUT=20000 CAP=$DEFAULT_CAP DRY=0 FINAL=0 PARALLEL=1 YES=0
 TASKS="$(cd "$ROOT/tasks" && ls -d */ | tr -d / | tr '\n' ' ')"
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -63,6 +67,7 @@ while [ $# -gt 0 ]; do
     --tasks) TASKS=$2; shift 2 ;;
     --cap) CAP=$2; shift 2 ;;
     --parallel) PARALLEL=$2; shift 2 ;;
+    --yes) YES=1; shift ;;
     --final) FINAL=1; shift ;;
     --dry-run) DRY=1; shift ;;
     *) echo "unknown argument: $1" >&2; exit 64 ;;
@@ -71,10 +76,13 @@ done
 die() { echo "run_trials: $*" >&2; exit 64; }
 [ -n "$AGENT" ] && [ -n "$MODEL" ] || die "--agent and --model are required"
 [ -n "$PRICE_IN" ] && [ -n "$PRICE_OUT" ] || die "--price-in and --price-out are required (USD per million tokens)"
-case "$TRIALS" in 1|2|3|4|5|6|7|8|9|10) ;; *) die "--trials must be 1..10" ;; esac
-if [ "$FINAL" = 1 ] && [ "$TRIALS" -lt 5 ]; then die "--final needs --trials 5..10"; fi
+[[ "$TRIALS" =~ ^[1-9][0-9]*$ ]] || die "--trials is required: a whole number >= 1"
+if [ "$FINAL" = 1 ] && [ "$TRIALS" -lt 5 ]; then die "--final needs --trials 5 or more"; fi
 case "$PARALLEL" in 1|2|3|4|5|6|7|8) ;; *) die "--parallel must be 1..8" ;; esac
-awk -v c="$CAP" -v h="$HARD_CAP" 'BEGIN{exit !(c > 0 && c <= h)}' || die "--cap must be > 0 and <= $HARD_CAP"
+[[ "$CAP" =~ ^[0-9]+([.][0-9]+)?$ ]] && awk -v c="$CAP" 'BEGIN{exit !(c > 0)}' \
+  || die "--cap must be a positive amount in USD"
+ABOVE_DEFAULT=0
+awk -v c="$CAP" -v d="$DEFAULT_CAP" 'BEGIN{exit !(c > d)}' && ABOVE_DEFAULT=1
 read -r -a TASK_ARR <<< "$TASKS"
 NT=${#TASK_ARR[@]}
 [ "$NT" -gt 0 ] || die "no tasks"
@@ -87,8 +95,9 @@ RUN_ID=$(date +%Y%m%d-%H%M%S)
 JOBS="$ROOT/results/trials/$RUN_ID"
 
 echo "plan: $NT tasks x $TRIALS trials = $((NT * TRIALS)) trials, agent=$AGENT model=$MODEL, parallel=$PARALLEL"
-echo "estimate: \$$PER_TRIAL per trial (est $EST_IN in / $EST_OUT out tokens), \$$TOTAL total; cap \$$CAP (hard cap \$$HARD_CAP)"
+echo "estimate: \$$PER_TRIAL per trial (est $EST_IN in / $EST_OUT out tokens), \$$TOTAL total; cap \$$CAP (default \$$DEFAULT_CAP)"
 if [ "$DRY" = 1 ]; then
+  [ "$ABOVE_DEFAULT" = 1 ] && echo "note: cap \$$CAP is above the default \$$DEFAULT_CAP; a real run asks you to confirm it (or pass --yes)"
   echo "dry run: commands that would run:"
   for k in $(seq 1 "$TRIALS"); do
     for t in "${TASK_ARR[@]}"; do
@@ -99,7 +108,19 @@ if [ "$DRY" = 1 ]; then
   exit 0
 fi
 
-awk -v t="$TOTAL" -v c="$CAP" 'BEGIN{exit !(t > c)}' && die "estimate \$$TOTAL > cap \$$CAP; lower --trials or --tasks"
+awk -v t="$TOTAL" -v c="$CAP" 'BEGIN{exit !(t > c)}' && die "estimate \$$TOTAL > cap \$$CAP; lower --trials or --tasks, or raise --cap"
+
+# A cap above the default spends real money past the safe default: confirm it.
+if [ "$ABOVE_DEFAULT" = 1 ] && [ "$YES" != 1 ]; then
+  if [ -t 0 ]; then
+    printf 'cap $%s is above the default $%s; up to $%s may be spent. Type "yes" to continue: ' \
+      "$CAP" "$DEFAULT_CAP" "$CAP"
+    read -r answer
+    [ "$answer" = "yes" ] || die "not confirmed; nothing was run"
+  else
+    die "cap \$$CAP is above the default \$$DEFAULT_CAP: confirm with --yes (no terminal to ask)"
+  fi
+fi
 
 if [ "$FINAL" = 1 ]; then
   [ -f "$ROOT/tasks.lock" ] || die "--final needs tasks.lock; run tooling/freeze_tasks.sh after the gate passes"
