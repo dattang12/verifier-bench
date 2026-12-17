@@ -31,3 +31,4 @@ tasks/*/environment/legacy/
 tasks/*/tests/task_config.json
 tasks/*/tests/hidden/
 .github/modernize/
+analysis/
