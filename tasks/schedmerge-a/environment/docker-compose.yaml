@@ -1,0 +1,52 @@
+# STATUS: UNTESTED. Service layout is an ASSUMPTION about how Harbor consumes
+# environment/docker-compose.yaml (see docs/HARBOR_ASSUMPTIONS.md).
+#
+# main   - agent container (Harbor runs the agent and tests/test.sh here)
+# legacy - hidden reference program behind HTTP; reachable from main only
+# judge  - clean sandbox that executes the candidate during grading; reachable
+#          from main only; has no tests, no expected outputs, no legacy access
+services:
+  main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - default      # keep outbound access for the agent's model API
+      - legacy_net
+      - judge_net
+    depends_on:
+      - legacy
+      - judge
+
+  legacy:
+    build:
+      context: ./legacy
+    networks:
+      - legacy_net
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+
+  judge:
+    build:
+      context: ./judge
+    networks:
+      - judge_net
+    read_only: true
+    tmpfs:
+      - /run:size=128m,mode=0755
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    # SETUID/SETGID: drop to uid 65534 for the candidate. KILL: clean up.
+    # CHOWN/DAC_OVERRIDE/FOWNER: manage per-run dirs. NET_ADMIN: best-effort
+    # iptables rule that blocks all network egress for uid 65534.
+    cap_add: [SETUID, SETGID, KILL, CHOWN, DAC_OVERRIDE, FOWNER, NET_ADMIN]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+
+networks:
+  legacy_net:
+    internal: true
+  judge_net:
+    internal: true

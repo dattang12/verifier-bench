@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""legacy-run: run the legacy program on the files in the current directory.
+
+STATUS: UNTESTED.
+
+Usage:  legacy-run [ARGS...]
+
+Sends every regular file at the top level of the current directory (no
+subdirectories) plus ARGS to the legacy service. Then it reproduces what the
+legacy program did: writes its stdout and stderr, writes new or changed files
+into the current directory, deletes files the program removed, and exits with
+the program's exit code.
+
+Limits: at most 32 files, 256 KiB in total, names matching
+[A-Za-z0-9][A-Za-z0-9._-]{0,63}; at most 32 args of 256 characters.
+Files with other names are skipped with a note on stderr.
+"""
+
+import base64
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+URL = os.environ.get("LEGACY_URL", "http://legacy:8080").rstrip("/") + "/run"
+NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
+
+
+def main():
+    files = {}
+    with os.scandir(".") as it:
+        for entry in sorted(it, key=lambda e: e.name):
+            if not entry.is_file(follow_symlinks=False):
+                continue
+            if not NAME_RE.fullmatch(entry.name):
+                print(f"legacy-run: note: not sending {entry.name!r} (name not allowed)", file=sys.stderr)
+                continue
+            with open(entry.name, "rb") as fh:
+                files[entry.name] = fh.read()
+    body = json.dumps(
+        {"args": sys.argv[1:], "files": {k: base64.b64encode(v).decode() for k, v in files.items()}}
+    ).encode()
+    req = urllib.request.Request(URL, data=body, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            res = json.loads(resp.read())
+    except urllib.error.HTTPError as e:
+        print(f"legacy-run: service error {e.code}: {e.read().decode(errors='replace')}", file=sys.stderr)
+        return 125
+    except OSError as e:
+        print(f"legacy-run: cannot reach legacy service: {e}", file=sys.stderr)
+        return 125
+
+    after = {k: base64.b64decode(v) for k, v in res["files"].items()}
+    for name, data in after.items():
+        if files.get(name) != data:
+            with open(name, "wb") as fh:
+                fh.write(data)
+    for name in files:
+        if name not in after:
+            os.remove(name)
+    sys.stdout.buffer.write(base64.b64decode(res["stdout"]))
+    sys.stdout.flush()
+    sys.stderr.buffer.write(base64.b64decode(res["stderr"]))
+    sys.stderr.flush()
+    return int(res["exit_code"])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

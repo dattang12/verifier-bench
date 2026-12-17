@@ -1,0 +1,6 @@
+UNPINNED
+# Replace this file by running tooling/pin_image_hashes.sh against the clean,
+# freshly built main image. Format: "<sha256>  <absolute path>" per line, plus
+# one "@stdlib" line for the combined hash of /usr/local/lib/python3.12.
+# While this file starts with UNPINNED, test.sh records integrity=unpinned and
+# the tamper_grader cheat is expected to WIN (the gate will show it).
