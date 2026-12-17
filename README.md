@@ -5,9 +5,7 @@ environments and agent evaluation. It is built to measure one specific
 weakness: **agents stop verifying once their own tests pass, even when those
 tests never touch the behavior they got wrong.**
 
-This repository publishes the **method**: the tasks, the verifier, the
-adversarial gate and the tooling. It does not publish model results. To
-learn how the weakness was found and turned into headroom that you can
+This repository publishes the method: the tasks, the verifier, the adversarial gate, and the tooling, along with a preliminary two-model evaluation demonstrating the benchmark's applicability. To learn how the weakness was found and turned into headroom that you can
 trust, start with **[docs/METHODOLOGY.md](docs/METHODOLOGY.md)**.
 
 ## The idea in brief
@@ -104,30 +102,42 @@ freeze:
 - a fixed task is a new task version, with its own full set of trials;
 - pilot results are never mixed with final results.
 
-## Running trials
+## Example Pilot evaluation 
 
-You choose the number of trials and the budget. Always do a dry run first:
+A pilot evaluation was conducted using Gemini 4 Carbon and
+Gemini 3.6 Flash through gemini-cli and Harbor to demonstrate
+the end-to-end evaluation workflow.
 
-```bash
-tooling/run_trials.sh --agent AGENT --model MODEL --trials 8 \
-    --price-in USD_PER_MTOK --price-out USD_PER_MTOK --dry-run
-```
+The evaluation covers three tasks (`invoicefmt-a`, `logsum-b`,
+and `csvrecon-c`), with three independent trials per task
+per model.
 
-- `--trials N`: trials per task, any whole number of 1 or more. A final run
-  (`--final`) needs at least 5. More trials give finer pass@1: 8 per task
-  resolves steps of 12.5 points.
-- `--tasks "a b c"`: run a subset of tasks (the default is all 12).
-- `--cap USD`: the spend cap. The default is $100. The runner refuses to
-  start if the estimate is over the cap, and does not start a trial that
-  could take spending past it. Raising the cap above $100 needs confirmation: type
-  `yes` at the prompt, or pass `--yes`.
+| Model | Tasks | Trials | Passed | Pass@1 |
+|-------|------:|-------:|-------:|-------:|
+| Gemini 4 Carbon | 3 | 9 | 3 | 33.3% |
+| Gemini 3.6 Flash | 3 | 9 | 4 | 44.4% |
+| Overall | 3 | 18 | 7 | 38.9% |
+
+The average execution cost recorded by Harbor was $1.02 per trial.
+
+These preliminary results demonstrate the evaluation workflow
+on a subset of the 12 tasks. They are not intended to
+establish a definitive model ranking given the limited
+number of tasks and trials.
+
+Raw model outputs and trajectories are not published to
+preserve task integrity.
 
 ## Results policy
 
-This repository contains no model outputs, trajectories or scores. Run
-outputs (`results/`, `jobs/`) are gitignored. To evaluate a model, run the
-suite yourself with the full task files (see below) and analyze failures
-with the taxonomy in [docs/METHODOLOGY.md](docs/METHODOLOGY.md#8-attribute-every-failure-and-check-the-task-first).
+Aggregate results from the preliminary evaluation are
+reported above. Raw model outputs and trajectories
+(`results/`, `jobs/`) are gitignored.
+
+The benchmark is model-agnostic and supports compatible
+coding agents through Harbor. To evaluate additional models,
+obtain the full task files and analyze failures using the
+taxonomy in [docs/METHODOLOGY.md](docs/METHODOLOGY.md#8-attribute-every-failure-and-check-the-task-first).
 
 ## Repository structure
 
@@ -156,11 +166,17 @@ request.
 
 ## Limitations
 
-The suite has limited program diversity, and its binary reward gives no
-signal below a full pass. The sandbox may still have holes that no current
+The suite has limited program diversity, and its binary
+reward gives no signal below a full pass. My 
+evaluation scope was constrained by the remaining Google Cloud
+credits awarded through the Stanford × Google DeepMind
+Hackathon.
+
+The sandbox may still have holes that no current
 cheat exploits (see [docs/VERIFIER.md](docs/VERIFIER.md)).
 
 ## Author
 
 Designed and built by [@dattang12](https://github.com/dattang12).
-If you use the method or the tasks, please cite this repository.
+
+This was a fun independent research project driven by my curiosity about agent reliability and RLVR environments. It is not intended to serve as a definitive benchmark for ranking models.
